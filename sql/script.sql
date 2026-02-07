@@ -1,7 +1,3 @@
--- =========================================
--- M5 - MODELADO Y CONSULTAS SQL
--- PostgreSQL
--- =========================================
 
 DROP TABLE IF EXISTS orden_items CASCADE;
 DROP TABLE IF EXISTS ordenes CASCADE;
@@ -9,9 +5,7 @@ DROP TABLE IF EXISTS inventario CASCADE;
 DROP TABLE IF EXISTS productos CASCADE;
 DROP TABLE IF EXISTS usuarios CASCADE;
 
--- =========================================
--- TABLA: usuarios
--- =========================================
+
 CREATE TABLE usuarios (
     id_usuario SERIAL PRIMARY KEY,
     nombre TEXT NOT NULL,
@@ -19,9 +13,7 @@ CREATE TABLE usuarios (
     creado_en TIMESTAMP DEFAULT now()
 );
 
--- =========================================
--- TABLA: productos
--- =========================================
+
 CREATE TABLE productos (
     id_producto SERIAL PRIMARY KEY,
     nombre TEXT NOT NULL,
@@ -29,17 +21,13 @@ CREATE TABLE productos (
     activo BOOLEAN DEFAULT TRUE
 );
 
--- =========================================
--- TABLA: inventario
--- =========================================
+
 CREATE TABLE inventario (
     id_producto INT PRIMARY KEY REFERENCES productos(id_producto) ON DELETE CASCADE,
     stock INT NOT NULL CHECK (stock >= 0)
 );
 
--- =========================================
--- TABLA: ordenes
--- =========================================
+
 CREATE TABLE ordenes (
     id_orden SERIAL PRIMARY KEY,
     id_usuario INT NOT NULL REFERENCES usuarios(id_usuario) ON DELETE RESTRICT,
@@ -47,12 +35,7 @@ CREATE TABLE ordenes (
     total NUMERIC(12,2)
 );
 
-CREATE INDEX idx_ordenes_fecha ON ordenes(fecha);
-CREATE INDEX idx_ordenes_usuario ON ordenes(id_usuario);
 
--- =========================================
--- TABLA: orden_items
--- =========================================
 CREATE TABLE orden_items (
     id_item SERIAL PRIMARY KEY,
     id_orden INT NOT NULL REFERENCES ordenes(id_orden) ON DELETE CASCADE,
@@ -61,9 +44,10 @@ CREATE TABLE orden_items (
     precio_unitario NUMERIC(10,2) NOT NULL CHECK (precio_unitario > 0)
 );
 
--- =========================================
--- DATOS DE EJEMPLO (SEED)
--- =========================================
+CREATE INDEX idx_ordenes_fecha ON ordenes(fecha);
+CREATE INDEX idx_ordenes_usuario ON ordenes(id_usuario);
+
+
 
 INSERT INTO usuarios (nombre, email) VALUES
 ('Juan Pérez', 'juan@mail.cl'),
